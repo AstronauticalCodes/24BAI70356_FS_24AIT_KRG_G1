@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <input id="item" placeholder="Enter item...">
+    <button id="addBtn">Add Item</button>
+    <button id="rmBtn">Remove Last</button>
+    <ul id="list"></ul>
+
+    <script>
+        addBtn.onclick = () => {
+            if (!item.value) return;
+            let li = document.createElement('li');
+            li.textContent = item.value;
+            list.append(li);
+            item.value = ''; // clear input
+        };
+
+        rmBtn.onclick = () => list.lastElementChild?.remove();
+    </script>
+</body>
+
+</html>

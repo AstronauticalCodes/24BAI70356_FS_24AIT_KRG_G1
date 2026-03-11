@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>LAB_MST_Q1</title>
+</head>
+
+<body>
+    <form id="form">
+        <input id="title" placeholder="Title" required>
+        <textarea id="body" placeholder="Body" required></textarea>
+        <button>Submit</button>
+    </form>
+    <div id="msg" style="display:none; color:green;">Data submitted successfully!</div>
+
+    <script>
+        form.onsubmit = (e) => {
+            e.preventDefault();
+
+            fetch('https://jsonplaceholder.typicode.com/posts', {
+                method: 'POST',
+                body: JSON.stringify({
+                    title: title.value,
+                    body: body.value,
+                    userId: 1,
+                }),
+                headers: {
+                    'Content-type': 'application/json; charset=UTF-8',
+                },
+            })
+                .then((response) => response.json())
+                .then((json) => {
+                    console.log(json);
+                    msg.style.display = 'block';
+                });
+        };
+    </script>
+</body>
+
+</html>
