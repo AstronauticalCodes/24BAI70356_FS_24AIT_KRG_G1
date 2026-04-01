@@ -4,11 +4,10 @@ function NavBar() {
   return (
     <nav>
         <h2>Job Portal</h2>
-        <a href="/">Home</a>
-        <br />
-        <a href="/about">About</a>
-        <br />
-        <a href="/contact">Contact</a>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+        <Link to="/jobs">Jobs</Link>
     </nav>
   )
 }
