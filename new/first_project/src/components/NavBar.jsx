@@ -8,6 +8,7 @@ function NavBar() {
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
         <Link to="/jobs">Jobs</Link>
+        <Link to="/login">Login</Link>
     </nav>
   )
 }
