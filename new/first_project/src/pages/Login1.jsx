@@ -20,7 +20,29 @@ const Login1 = () => {
 
     setError('');
     console.log('Login attempt:', { email, password });
-    // Add your login logic here
+    
+    // Mock API login request
+    fetch('https://api.example.com/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email, password })
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        console.log('Login successful:', data);
+        setEmail('');
+        setPassword('');
+      } else {
+        setError(data.message || 'Login failed');
+      }
+    })
+    .catch(error => {
+      console.error('Login error:', error);
+      setError('An error occurred. Please try again.');
+    });
   };
 
   return (
